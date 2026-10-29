@@ -173,7 +173,8 @@ ct() {
   fi
 
   # host network
-  network="--network=slirp4netns"
+  # network="--network=pasta"
+  network=""
   if [ "$host_network" = "yes" ]; then
     network="--network=host"
   fi
@@ -870,24 +871,24 @@ MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-hand
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/ binding "'<Super>g'"
 
   # Keybinding for web browser
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ name 'Open web browser'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ command 'sh -c "source $HOME/.config/.shrc && ct -f $HOME/.config/ct/main.Dockerfile -p \"trivalent --guest\""'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ binding "'<Super>b'"
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ name 'Open web browser'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ command 'sh -c "source $HOME/.config/.shrc && ct -f $HOME/.config/ct/main.Dockerfile -p \"trivalent --guest\""'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ binding "'<Super>b'"
 
   # Keybinding for quickmarks
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ name 'Open quickmarks'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ command "sh -c \"podman inspect ct-main --format='{{.State.Running}}' 2>/dev/null | grep true || podman start ct-main; ptyxis -- podman container exec -it ct-main nvim -c \\\"NvmenuShell cut -d'|' -f2\\\" /home/$(id -un)/Documents/text/personal.general.quickmarks\""
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ binding "'<Super><Shift>k'"
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ name 'Open quickmarks'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ command "sh -c \"podman inspect ct-main --format='{{.State.Running}}' 2>/dev/null | grep true || podman start ct-main; ptyxis -- podman container exec -it ct-main nvim -c \\\"NvmenuShell cut -d'|' -f2\\\" /home/$(id -un)/Documents/text/personal.general.quickmarks\""
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ binding "'<Super><Shift>k'"
 
   # Keybinding for ascii emojis
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ name 'Open emojis'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ command "sh -c \"podman inspect ct-main --format='{{.State.Running}}' 2>/dev/null | grep true || podman start ct-main; ptyxis -- podman container exec -it ct-main nvim -c \\\"NvmenuShell cut -d' ' -f2- | tr ' ' '\n'\\\" /home/$(id -un)/Documents/text/personal.general.emojis.md\""
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ binding "'<Super><Shift>j'"
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ name 'Open emojis'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ command "sh -c \"podman inspect ct-main --format='{{.State.Running}}' 2>/dev/null | grep true || podman start ct-main; ptyxis -- podman container exec -it ct-main nvim -c \\\"NvmenuShell cut -d' ' -f2- | tr ' ' '\n'\\\" /home/$(id -un)/Documents/text/personal.general.emojis.md\""
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ binding "'<Super><Shift>j'"
 
   # Keybinding AI
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/ name 'Open AI'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/ command "flatpak run org.chromium.Chromium --new-window --profile-directory='Profile 4' --app=https://chatgpt.com/?temporary-chat=true"
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom7/ binding "'<Super><Shift>a'"
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ name 'Open AI'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ command 'ptyxis -- sh -c "source $HOME/.config/.shrc && ct -f ~/.config/ct/main.Dockerfile -p \"mkdir -p /tmp/codex && cd /tmp/codex/; source $HOME/.config/.shrc && codex\""'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ binding "'<Super><Shift>a'"
 
   # Keybinding volume
   gsettings set org.gnome.shell.keybindings focus-active-notification "[]"
