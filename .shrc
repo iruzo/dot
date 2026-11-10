@@ -45,7 +45,6 @@ ct() {
   gui=no
   gpu=no
   host_podman=no
-  inner_podman=no
   machine=no
   help_text='Options:
   -n NAME    Set the container name suffix. Default: main.
@@ -62,7 +61,6 @@ ct() {
   -w         Enable Wayland GUI and clipboard access.
   -g         Enable access to the detected GPU.
   -c         Mount the host Podman socket in the container.
-  -C         Enable Podman inside the container through /dev/fuse.
   -m         Create virtual machine for running podman inside it with qemu.
   --help     Show this help text.'
 
@@ -71,7 +69,7 @@ ct() {
   done
 
   OPTIND=1
-  while getopts ":n:i:f:u:p:v:thwgcCm" opt; do
+  while getopts ":n:i:f:u:p:v:thwgcm" opt; do
     case "$opt" in
       n) name=$OPTARG ;;
       i) image=$OPTARG ;;
@@ -91,7 +89,6 @@ ct() {
       w) gui=yes ;;
       g) gpu=yes ;;
       c) host_podman=yes ;;
-      C) inner_podman=yes ;;
       m) machine=yes ;;
       \?|:) printf '%s\n' "$help_text" >&2; return 1 ;;
     esac
@@ -136,10 +133,6 @@ ct() {
     if [ -n "$file_host_podman" ]; then
         host_podman=$file_host_podman
     fi
-    file_inner_podman=$(grep "ct C" "$file" | cut -d'|' -f2 | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
-    if [ -n "$file_inner_podman" ]; then
-        inner_podman=$file_inner_podman
-    fi
     file_machine=$(grep "ct m" "$file" | cut -d'|' -f2 | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
     if [ -n "$file_machine" ]; then
         machine=$file_machine
@@ -159,11 +152,6 @@ ct() {
     fi
   else
     user="root"
-  fi
-
-  if [ "$host_podman" = "yes" ] && [ "$inner_podman" = "yes" ]; then
-    printf '%s\n' 'ct: -c and -C cannot be used together' >&2
-    return 1
   fi
 
   gui_args=""
@@ -225,11 +213,6 @@ ct() {
       return 1
     fi
     podman_args="-v $podman_sock:$podman_sock -e DOCKER_HOST=unix://$podman_sock -e CONTAINER_HOST=unix://$podman_sock"
-  fi
-
-  inner_podman_args=""
-  if [ "$inner_podman" = "yes" ]; then
-    inner_podman_args="--device /dev/fuse"
   fi
 
   machine_args=""
@@ -298,7 +281,6 @@ EOF
       --shm-size=1g \
       $gui_args \
       $podman_args \
-      $inner_podman_args \
       $machine_args \
       $dri \
       $network \
