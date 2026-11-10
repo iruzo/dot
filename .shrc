@@ -142,7 +142,7 @@ ct() {
     fi
     file_machine=$(grep "ct m" "$file" | cut -d'|' -f2 | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
     if [ -n "$file_machine" ]; then
-        inner_podman=$file_machine
+        machine=$file_machine
     fi
     if ! podman image exists "$image"; then
       podman build --no-cache -t "localhost/$image" -f $file $(dirname "$file")
