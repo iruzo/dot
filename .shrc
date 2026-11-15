@@ -498,53 +498,6 @@ alias nix-install-home-manager='nix profile install nixpkgs#home-manager'
 
 alias clean_chromium='rm -rf $HOME/.config/chromium 2> /dev/null && rm -rf $XDG_CONFIG_HOME/chromium 2> /dev/null && rm -rf $HOME/.cache/chromium 2> /dev/null'
 alias clean_nvim='rm $HOME/.local/share/nvim/ -rf && rm $HOME/.local/state/nvim/ -rf && rm $HOME/.cache/nvim/ -rf'
-debloat_brave() {
-  sudo  mkdir -p /etc/brave/policies/managed
-  echo '' | sudo tee /etc/brave/policies/managed/policy.json
-  echo '
-{
-  "BraveRewardsDisabled": true,
-  "BraveWalletDisabled": true,
-  "BraveVPNDisabled": true,
-  "BraveTalkDisabled": true,
-  "BraveNewsDisabled": true,
-  "BraveAIChatEnabled": false,
-  "BraveShieldsEnabled": true,
-  "BraveShieldsDefaultAdsSetting": "block",
-  "BraveShieldsDefaultTrackersSetting": "block",
-  "BraveShieldsDefaultFingerprintingSetting": "standard",
-  "MetricsReportingEnabled": false,
-  "TelemetryEnabled": false,
-  "BackgroundModeEnabled": false,
-  "PasswordManagerEnabled": false,
-  "AutofillAddressEnabled": false,
-  "AutofillCreditCardEnabled": false,
-  "RestoreOnStartupURLs": ["about:blank"],
-  "HomepageLocation": "about:blank",
-  "HomepageIsNewTabPage": false,
-  "NewTabPageLocation": "about:blank",
-  "DefaultSearchProviderEnabled": true,
-  "DefaultSearchProviderName": "DuckDuckGo",
-  "DefaultSearchProviderKeyword": "duckduckgo.com",
-  "DefaultSearchProviderSearchURL": "https://duckduckgo.com/?q={searchTerms}",
-  "DefaultSearchProviderSuggestURL": "https://duckduckgo.com/ac/?q={searchTerms}&type=list",
-  "DefaultGeolocationSetting": 2,
-  "DefaultNotificationsSetting": 2,
-  "DefaultMediaStreamCameraSetting": 2,
-  "DefaultMediaStreamMicSetting": 2,
-  "SearchSuggestEnabled": false,
-  "SafeBrowsingEnabled": true,
-  "HttpsUpgradesEnabled": true,
-  "BlockThirdPartyCookies": true,
-  "DefaultCookiesSetting": 1,
-  "DefaultJavaScriptJitSetting": 2,
-  "WebRtcIPHandling": "disable_non_proxied_udp",
-  "IncognitoModeAvailability": 2,
-  "DnsOverHttpsMode": "secure",
-  "DnsOverHttpsTemplates": "https://base.dns.mullvad.net/dns-query"
-}
-  ' | sudo tee  /etc/brave/policies/managed/policy.json > /dev/null
-}
 
 alias container_openwebui='podman run -d --rm --replace -p 50002:8080 --name open-webui ghcr.io/open-webui/open-webui:main'
 alias container_buildkit='podman run -d --rm --replace -p 1234:1234 --name buildkitd --privileged moby/buildkit:latest --addr tcp://0.0.0.0:1234'
@@ -763,67 +716,6 @@ setup-gnome() {
   # gsettings set org.gnome.desktop.wm.preferences focus-mode 'sloppy'
   # gsettings set org.gnome.desktop.wm.preferences focus-mode 'click'
 
-  # browsers
-  mkdir -p $HOME/.local/share/applications
-
-  echo "[Desktop Entry]
-Name=Tor Browser
-GenericName=Web Browser
-Comment=TorBrowser
-Exec=sh -c 'source $HOME/.config/.shrc && ct -f $HOME/.config/ct/main.Dockerfile -p \"torbrowser %U\"'
-Terminal=false
-Type=Application
-Categories=Network;WebBrowser;
-StartupWMClass=TorBrowser
-MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/torbrowser.desktop
-
-  echo "[Desktop Entry]
-Name=Trivalent
-GenericName=Web Browser
-Comment=Trivalent
-Exec=sh -c 'source $HOME/.config/.shrc && ct -f $HOME/.config/ct/main.Dockerfile -p \"trivalent\"'
-Terminal=false
-Type=Application
-Categories=Network;WebBrowser;
-StartupWMClass=Trivalent
-MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/trivalent.desktop
-
-  echo "[Desktop Entry]
-Name=Trivalent-Default
-GenericName=Web Browser
-Comment=Trivalent
-Exec=sh -c 'source $HOME/.config/.shrc && ct -f $HOME/.config/ct/main.Dockerfile -p \"trivalent --guest %U\"'
-Terminal=false
-Type=Application
-Categories=Network;WebBrowser;
-StartupWMClass=Trivalent
-MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/trivalent-default.desktop
-
-#   echo "[Desktop Entry]
-# Name=Mullvad Browser
-# GenericName=Web Browser
-# Comment=MullvadBrowser
-# Exec=sh -c 'source $HOME/.config/.shrc && ct -f $HOME/.config/ct/browser.Dockerfile -p \"mullvad-browser\"'
-# Terminal=false
-# Type=Application
-# Categories=Network;WebBrowser;
-# StartupWMClass=MullvadBrowser
-# MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/mullvadbrowser.desktop
-#
-#   echo "[Desktop Entry]
-# Name=Brave Origin
-# GenericName=Web Browser
-# Comment=BraveOrigin
-# Exec=sh -c 'source $HOME/.config/.shrc && ct -f $HOME/.config/ct/browser.Dockerfile -p \"brave-origin\"'
-# Terminal=false
-# Type=Application
-# Categories=Network;WebBrowser;
-# StartupWMClass=BraveOrigin
-# MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/braveorigin.desktop
-
-  # default browser
-  xdg-settings set default-web-browser trivalent-default.desktop
-
   if [ $# -eq 0 ]; then
     # Reset media-keys custom keybindings to default
     gsettings reset-recursively org.gnome.settings-daemon.plugins.media-keys
@@ -878,7 +770,7 @@ MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-hand
 
   # Keybinding for web browser
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ name 'Open web browser'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ command 'sh -c "source $HOME/.config/.shrc && ct -f $HOME/.config/ct/main.Dockerfile -p \"trivalent --guest\""'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ command "sh -c '/usr/bin/firefox -profile $HOME/.config/mozilla/firefox/*.default-release --private-window'"
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ binding "'<Super>b'"
 
   # Keybinding for quickmarks
@@ -957,4 +849,139 @@ MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-hand
   gsettings set org.gnome.desktop.wm.keybindings switch-applications-backward "[]"
   gsettings set org.gnome.desktop.wm.keybindings switch-windows "['<Super>Tab']"
 
+}
+
+setup-fedora() {
+  setup-gnome
+
+  # default browser
+  rm -rf $HOME/.local/share/applications
+  mkdir -p $HOME/.local/share/applications
+  echo "[Desktop Entry]
+Name=Firefox
+GenericName=Web Browser
+Comment=Firefox
+Exec=sh -c '/usr/bin/firefox -profile $HOME/.config/mozilla/firefox/*.default-release --private-window %U'
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;
+StartupWMClass=Firefox
+MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/firefox.desktop
+  echo "[Desktop Entry]
+Name=Tor Browser
+GenericName=Web Browser
+Comment=TorBrowser
+Exec=sh -c 'source $HOME/.config/.shrc && ct -f $HOME/.config/ct/main.Dockerfile -p \"torbrowser %U\"'
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;
+StartupWMClass=TorBrowser
+MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/torbrowser.desktop
+  xdg-settings set default-web-browser firefox.desktop
+
+  # firefox
+  sudo mkdir -p /etc/firefox/policies
+  echo '' | sudo tee /etc/firefox/policies/policies.json
+  sudo echo '
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "PasswordManagerEnabled": false,
+    "OfferToSaveLogins": false,
+    "AutofillAddressEnabled": false,
+    "AutofillCreditCardEnabled": false,
+    "Homepage": {
+      "URL": "about:blank",
+      "StartPage": "homepage-locked",
+      "Locked": true
+    },
+    "NewTabPage": false,
+    "SearchEngines": {
+      "Default": "DuckDuckGo (managed)",
+      "Add": [
+        {
+          "Name": "DuckDuckGo (managed)",
+          "URLTemplate": "https://duckduckgo.com/?q={searchTerms}",
+          "Method": "GET",
+          "Alias": "duckduckgo.com"
+        }
+      ]
+    },
+    "SanitizeOnShutdown": {
+      "History": false,
+      "Cache": true,
+      "FormData": true,
+      "Cookies": false,
+      "Sessions": false,
+      "SiteSettings": false,
+      "OfflineApps": false,
+      "Locked": true
+    },
+    "SearchSuggestEnabled": false,
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "OnlineEnabled": false,
+      "Locked": true
+    },
+    "Cookies": {
+      "Behavior": "reject-foreign",
+      "BehaviorPrivateBrowsing": "reject-foreign",
+      "Locked": true
+    },
+    "DNSOverHTTPS": {
+      "Enabled": true,
+      "ProviderURL": "https://dns.quad9.net/dns-query",
+      "Fallback": false,
+      "Locked": true
+    },
+    "DisableFirefoxAccounts": true,
+    "TranslateEnabled": true,
+    "NetworkPrediction": false,
+    "ExtensionSettings": {
+      "uBlock0@raymondhill.net": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi",
+        "private_browsing": true
+      }
+    },
+    "Preferences": {
+      "signon.autofillForms": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.safebrowsing.malware.enabled": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "browser.safebrowsing.phishing.enabled": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "browser.safebrowsing.downloads.enabled": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "dom.security.https_first": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "dom.security.https_first_pbm": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "network.prefetch-next": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "network.http.speculative-parallel-limit": {
+        "Value": 0,
+        "Status": "locked",
+        "Type": "number"
+      }
+    }
+  }
+}
+  ' | sudo tee  /etc/firefox/policies/policies.json > /dev/null
 }

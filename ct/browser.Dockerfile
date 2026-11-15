@@ -34,7 +34,10 @@ RUN printf '%s\n' \
 
 RUN dnf config-manager addrepo --from-repofile=https://repo.secureblue.dev/secureblue.repo && dnf update -y && dnf install -y trivalent
 
+# Can not be set as optional, even in "recommended" becomes mandatory
 # "DefaultCookiesSetting": 2,
+# Pages like Google Docs does not work without JIT, also Trivalent comes with it disabled by default
+# "DefaultJavaScriptJitSetting": 2,
 RUN mkdir -p /etc/trivalent/policies/recommended && \
     cat > /etc/trivalent/policies/recommended/policy.json <<'EOF'
 {
@@ -56,9 +59,9 @@ RUN mkdir -p /etc/trivalent/policies/managed && \
   "HomepageIsNewTabPage": false,
   "NewTabPageLocation": "about:blank",
   "DefaultSearchProviderEnabled": true,
-  "DefaultSearchProviderName": "StartPage",
-  "DefaultSearchProviderKeyword": "startpage.com",
-  "DefaultSearchProviderSearchURL": "https://startpage.com/sp/search?q={searchTerms}",
+  "DefaultSearchProviderName": "DuckDuckGo",
+  "DefaultSearchProviderKeyword": "duckduckgo.com",
+  "DefaultSearchProviderSearchURL": "https://duckduckgo.com/?q={searchTerms}",
   "DefaultGeolocationSetting": 2,
   "DefaultNotificationsSetting": 2,
   "DefaultMediaStreamCameraSetting": 2,
@@ -68,7 +71,6 @@ RUN mkdir -p /etc/trivalent/policies/managed && \
   "SafeBrowsingEnabled": true,
   "HttpsUpgradesEnabled": true,
   "BlockThirdPartyCookies": true,
-  "DefaultJavaScriptJitSetting": 2,
   "DnsOverHttpsMode": "secure",
   "DnsOverHttpsTemplates": "https://dns.quad9.net/dns-query",
   "SyncDisabled": true,
