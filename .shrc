@@ -770,7 +770,7 @@ setup-gnome() {
 
   # Keybinding for web browser
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ name 'Open web browser'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ command "sh -c '/usr/bin/firefox -profile $HOME/.config/mozilla/firefox/*.default-release --private-window'"
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ command "sh -c 'flatpak run org.mozilla.firefox -P default-release'"
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/ binding "'<Super>b'"
 
   # Keybinding for quickmarks
@@ -858,16 +858,6 @@ setup-fedora() {
   rm -rf $HOME/.local/share/applications
   mkdir -p $HOME/.local/share/applications
   echo "[Desktop Entry]
-Name=Firefox
-GenericName=Web Browser
-Comment=Firefox
-Exec=sh -c '/usr/bin/firefox -profile $HOME/.config/mozilla/firefox/*.default-release --private-window %U'
-Terminal=false
-Type=Application
-Categories=Network;WebBrowser;
-StartupWMClass=Firefox
-MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/firefox.desktop
-  echo "[Desktop Entry]
 Name=Tor Browser
 GenericName=Web Browser
 Comment=TorBrowser
@@ -877,7 +867,6 @@ Type=Application
 Categories=Network;WebBrowser;
 StartupWMClass=TorBrowser
 MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-handler/http;x-scheme-handler/https;" > $HOME/.local/share/applications/torbrowser.desktop
-  xdg-settings set default-web-browser firefox.desktop
 
   # firefox
   sudo mkdir -p /etc/firefox/policies
@@ -885,6 +874,11 @@ MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-hand
   sudo echo '
 {
   "policies": {
+    "EnableTrackingProtection": {
+      "Category": "strict",
+      "Locked": true
+    },
+    "NoDefaultBookmarks": true,
     "DisableTelemetry": true,
     "DisableFirefoxStudies": true,
     "PasswordManagerEnabled": false,
@@ -916,7 +910,7 @@ MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-hand
       "Sessions": false,
       "SiteSettings": false,
       "OfflineApps": false,
-      "Locked": true
+      "Locked": false
     },
     "SearchSuggestEnabled": false,
     "FirefoxSuggest": {
@@ -941,47 +935,46 @@ MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;x-scheme-hand
     "NetworkPrediction": false,
     "ExtensionSettings": {
       "uBlock0@raymondhill.net": {
-        "installation_mode": "normal_installed",
+        "installation_mode": "force_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi",
+        "private_browsing": true
+      },
+      "{74145f27-f039-47ce-a470-a662b129930a}": {
+        "installation_mode": "force_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/clearurls/latest.xpi",
+        "private_browsing": true
+      },
+      "jid1-BoFifL9Vbdl2zQ@jetpack": {
+        "installation_mode": "force_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/decentraleyes/latest.xpi",
+        "private_browsing": true
+      },
+      "{73a6fe31-595d-460b-a920-fcc0f8843232}": {
+        "installation_mode": "force_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/noscript/latest.xpi",
+        "private_browsing": true
+      },
+      "{1018e4d6-728f-4b20-ad56-37578a4de76b}": {
+        "installation_mode": "force_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/flagfox/latest.xpi",
         "private_browsing": true
       }
     },
     "Preferences": {
-      "signon.autofillForms": {
-        "Value": false,
-        "Status": "locked"
-      },
-      "browser.safebrowsing.malware.enabled": {
-        "Value": true,
-        "Status": "locked"
-      },
-      "browser.safebrowsing.phishing.enabled": {
-        "Value": true,
-        "Status": "locked"
-      },
-      "browser.safebrowsing.downloads.enabled": {
-        "Value": true,
-        "Status": "locked"
-      },
-      "dom.security.https_first": {
-        "Value": true,
-        "Status": "locked"
-      },
-      "dom.security.https_first_pbm": {
-        "Value": true,
-        "Status": "locked"
-      },
-      "network.prefetch-next": {
-        "Value": false,
-        "Status": "locked"
-      },
-      "network.http.speculative-parallel-limit": {
-        "Value": 0,
-        "Status": "locked",
-        "Type": "number"
-      }
+      "signon.autofillForms":                           { "Value": false, "Status": "locked" },
+      "browser.safebrowsing.malware.enabled":           { "Value": false, "Status": "locked" },
+      "browser.safebrowsing.phishing.enabled":          { "Value": false, "Status": "locked" },
+      "browser.safebrowsing.downloads.enabled":         { "Value": false, "Status": "locked" },
+      "browser.safebrowsing.downloads.remote.enabled":  { "Value": false, "Status": "locked" },
+      "dom.security.https_first":                       { "Value": true, "Status": "locked" },
+      "dom.security.https_first_pbm":                   { "Value": true, "Status": "locked" },
+      "network.prefetch-next":                          { "Value": false, "Status": "locked" },
+      "network.http.speculative-parallel-limit":        { "Value": 0, "Status": "locked", "Type": "number" }
     }
   }
 }
   ' | sudo tee  /etc/firefox/policies/policies.json > /dev/null
+  rm -rf ~/.local/share/flatpak/
+  mkdir -p ~/.local/share/flatpak/extension/org.mozilla.firefox.systemconfig/x86_64/stable/policies
+  cp /etc/firefox/policies/policies.json ~/.local/share/flatpak/extension/org.mozilla.firefox.systemconfig/x86_64/stable/policies/policies.json
 }
