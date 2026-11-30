@@ -9,8 +9,7 @@
 # ct v | ~/.config/nvim:/home/.config/nvim:z
 # ct v | ~/.config/git:/home/.config/git:z
 # ct v | ~/.config/trivalent:/home/.config/trivalent:z
-# ct v | ~/Documents/.claude:/home/.claude:z
-# ct v | ~/Documents/.codex:/home/.codex:z
+# ct v | ~/Documents/.opencode:/home/.opencode:z
 
 FROM docker.io/library/fedora:latest
 

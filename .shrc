@@ -441,59 +441,16 @@ alias goodbye-firmware='flatpak update -y && rpm-ostree upgrade && fwupdmgr refr
 # alias goodbye='flatpak update -y && doas apk update && doas apk upgrade && doas poweroff'
 # alias goodbye-firmware='flatpak update -y && doas apk update && doas apk upgrade && fwupdmgr refresh --force && doas fwupdmgr update -y && doas poweroff'
 alias pxsonar='sh <(curl -L https://raw.githubusercontent.com/iruzo/pxsonar/main/pxsonar.sh)'
-claude() {
-  if [ ! -x "$HOME/.local/bin/claude" ]; then
-    case "$(uname -m)" in
-        x86_64|amd64) arch=x64 ;;
-        arm64|aarch64) arch=arm64 ;;
-        *) exit 1 ;;
-    esac
-
-    if [ -f /lib/libc.musl-x86_64.so.1 ] || [ -f /lib/libc.musl-aarch64.so.1 ] || ldd /bin/ls 2>&1 | grep -q musl; then
-        platform=linux-${arch}-musl
-    else
-        platform=linux-${arch}
-    fi
-
-    base=https://downloads.claude.ai/claude-code-releases
-    version=$(curl -fsSL "$base/latest")
-    mkdir -p "$HOME/.local/bin"
-    curl -fsSL -o "$HOME/.local/bin/claude" "$base/$version/$platform/claude"
-    chmod +x "$HOME/.local/bin/claude"
+opencode() {
+  if [ ! -x "$HOME/.opencode/bin/opencode" ]; then
+    curl -fsSL https://opencode.ai/v2/install | bash
   fi
-
-  IS_SANDBOX=1 "$HOME/.local/bin/claude" --dangerously-skip-permissions "$@"
+  XDG_CONFIG_HOME="$HOME/.opencode/config" \
+  XDG_DATA_HOME="$HOME/.opencode/data" \
+  XDG_STATE_HOME="$HOME/.opencode/state" \
+  XDG_CACHE_HOME="$HOME/.opencode/cache" \
+  "$HOME/.opencode/bin/opencode" "--standalone" "$@"
 }
-codex() {
-  if [ ! -x "$HOME/.local/bin/codex" ]; then
-    case "$(uname -m)" in
-      x86_64) TARGET=x86_64-unknown-linux-musl ;;
-      aarch64|arm64) TARGET=aarch64-unknown-linux-musl ;;
-      *) exit 1 ;;
-    esac
-
-    B=https://releases.openai.com/codex
-    V=$(curl -fsSL "$B/channels/latest" |
-      sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"rust-v\([^"]*\)".*/\1/p')
-
-    mkdir -p "$HOME/.local/bin"
-    rm -rf ~/.local/bin/codex
-    rm -rf ~/.local/bin/codex-code-mode-host
-
-    curl -fsSL "$B/releases/$V/codex-package-$TARGET.tar.gz" |
-      tar -xz -C "$HOME/.local/bin" \
-        --strip-components=1 \
-        bin/codex \
-        bin/codex-code-mode-host
-
-    chmod +x \
-      "$HOME/.local/bin/codex" \
-      "$HOME/.local/bin/codex-code-mode-host"
-  fi
-
-  "$HOME/.local/bin/codex" "--no-daemon" "-s" "danger-full-access" "$@"
-}
-alias codex-deno='deno run --allow-all npm:@openai/codex'
 alias nix-install-home-manager='nix profile install nixpkgs#home-manager'
 
 alias clean_chromium='rm -rf $HOME/.config/chromium 2> /dev/null && rm -rf $XDG_CONFIG_HOME/chromium 2> /dev/null && rm -rf $HOME/.cache/chromium 2> /dev/null'
@@ -785,7 +742,7 @@ setup-gnome() {
 
   # Keybinding AI
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ name 'Open AI'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ command 'ptyxis -- sh -c "source $HOME/.config/.shrc && ct -f ~/.config/ct/main.Dockerfile -p \"mkdir -p /tmp/codex && cd /tmp/codex/; source $HOME/.config/.shrc && codex\""'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ command 'ptyxis -- sh -c "source $HOME/.config/.shrc && ct -f ~/.config/ct/main.Dockerfile -p \"cd /tmp && source $HOME/.config/.shrc && opencode\""'
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ binding "'<Super><Shift>a'"
 
   # Keybinding volume
