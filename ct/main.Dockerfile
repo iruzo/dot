@@ -4,6 +4,7 @@
 # ct w | yes
 # ct g | yes
 # ct t | yes
+# ct c | yes
 # ct v | ~/.ssh/:/home/.ssh/:z
 # ct v | ~/.config/.shrc:/home/.profile:z
 # ct v | ~/.config/nvim:/home/.config/nvim:z
