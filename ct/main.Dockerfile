@@ -1,16 +1,21 @@
 # ct n | main
 # ct i | main
-# ct h | yes
 # ct w | yes
 # ct g | yes
 # ct t | yes
 # ct c | yes
-# ct v | ~/.ssh/:/home/.ssh/:z
+
 # ct v | ~/.config/.shrc:/home/.profile:z
 # ct v | ~/.config/nvim:/home/.config/nvim:z
 # ct v | ~/.config/git:/home/.config/git:z
-# ct v | ~/.config/trivalent:/home/.config/trivalent:z
-# ct v | ~/Documents/.opencode:/home/.opencode:z
+# ct v | ~/tomb/.git-credentials:/home/.git-credentials:z
+# ct v | ~/tomb/.ssh/:/home/.ssh:z
+# ct v | ~/tomb/.opencode/:/home/.opencode:z
+
+# ct v | ~/.config/:~/.config:z
+# ct v | ~/tomb/text/:~/tomb/text:z
+# ct v | ~/tomb/learn/:~/tomb/learn:z
+# ct v | ~/Desktop/:~/Desktop:z
 
 FROM docker.io/library/fedora:latest
 

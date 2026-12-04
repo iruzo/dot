@@ -735,17 +735,17 @@ setup-gnome() {
 
   # Keybinding for quickmarks
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ name 'Open quickmarks'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ command "sh -c \"podman inspect ct-main --format='{{.State.Running}}' 2>/dev/null | grep true || podman start ct-main; ptyxis -- podman container exec -it ct-main nvim -c \\\"NvmenuShell cut -d'|' -f2\\\" /home/$(id -un)/Documents/text/personal.general.quickmarks\""
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ command "sh -c \"podman inspect ct-main --format='{{.State.Running}}' 2>/dev/null | grep true || podman start ct-main; ptyxis -- podman container exec -it ct-main nvim -c \\\"NvmenuShell cut -d'|' -f2\\\" ~/tomb/text/personal.general.quickmarks\""
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/ binding "'<Super><Shift>k'"
 
   # Keybinding for ascii emojis
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ name 'Open emojis'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ command "sh -c \"podman inspect ct-main --format='{{.State.Running}}' 2>/dev/null | grep true || podman start ct-main; ptyxis -- podman container exec -it ct-main nvim -c \\\"NvmenuShell cut -d' ' -f2- | tr ' ' '\n'\\\" /home/$(id -un)/Documents/text/personal.general.emojis.md\""
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ command "sh -c \"podman inspect ct-main --format='{{.State.Running}}' 2>/dev/null | grep true || podman start ct-main; ptyxis -- podman container exec -it ct-main nvim -c \\\"NvmenuShell cut -d' ' -f2- | tr ' ' '\n'\\\" ~/tomb/text/personal.general.emojis.md\""
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/ binding "'<Super><Shift>j'"
 
   # Keybinding AI
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ name 'Open AI'
-  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ command 'ptyxis -- sh -c "source $HOME/.config/.shrc && ct -f ~/.config/ct/main.Dockerfile -p \"cd /tmp && source $HOME/.config/.shrc && opencode\""'
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ command 'ptyxis -- sh -c "source $HOME/.config/.shrc && ct -f ~/.config/ct/main.Dockerfile -p \"cd /tmp && source ~/.profile && opencode\""'
   gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/ binding "'<Super><Shift>a'"
 
   # Keybinding volume
