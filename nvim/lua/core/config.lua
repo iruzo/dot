@@ -26,6 +26,7 @@ vim.api.nvim_create_autocmd({'FocusGained', 'BufEnter', 'CursorHold', 'CursorHol
 
 -- Filetype settings for specific file patterns
 local filetypes = {
+  {pattern = '*.shrc', ft = 'bash'},
   {pattern = '*.gpg', ft = 'gpg'},
   {pattern = '*.pgp', ft = 'pgp'},
   {pattern = '*.asc', ft = 'asc'},

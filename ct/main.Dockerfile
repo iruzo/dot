@@ -24,7 +24,7 @@ RUN ln -s /home /var/home
 
 RUN dnf update -y
 RUN dnf install -y fontconfig default-fonts procps-ng && fc-cache -f
-RUN dnf install -y gcc openssh git curl unzip wl-clipboard neovim podman podman-compose aerc
+RUN dnf install -y gcc openssh git curl unzip xclip wl-clipboard neovim podman podman-compose aerc
 
 RUN curl -L https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz -o typst.tar.xz \
 	&& tar -xf typst.tar.xz \
